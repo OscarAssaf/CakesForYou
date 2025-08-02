@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App</title>
+    <link rel="stylesheet" href="/css/styles-oa.css">
+</head>
+<body>
+    <nav id>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/cakes">Cakes</a></li>
+            {{#if session.isAdmin}} 
+                <li><a href="/customers">Customers</a></li>
+            {{/if}}
+
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+            {{#if session.isLoggedIn}}
+                <li id="menuLogin">Hi, {{session.name}} - <a href="/logout">Logout</a></li>
+            {{else}}
+                <li id="menuLogin"><a href="/login">Login</a></li>
+            {{/if}}
+        </ul>
+    </nav>
+    <div class="content">
+        {{{body}}}
+    </div>
+
+     <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 Cakes for you! | Crafted with love for all your special occasions!</p>
+            <p>Email: info@cake4u.com | Phone: (123) 456-7890</p>
+            <p>123 Cake Street</p>
+        </div>
+    </footer>
+</body>
+</html>

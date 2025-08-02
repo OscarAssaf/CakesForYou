@@ -1,0 +1,45 @@
+<div id="principal">
+    <h1>Customers:</h1>
+
+    <!-- Grid-style cards for customers -->
+    <div class="customerGrid">
+        {{#each customers}}
+        <div class="customerCard">
+            <div class="customerinfo">
+                <b>ID:</b> {{this.cuID}} <br />
+                <b>Name:</b> {{this.cuName}} <br />
+                <b>Email:</b> {{this.cuEmail}} <br />
+                <b>Order Date:</b> {{this.cuOrderDate}} <br />
+            </div>
+        </div>
+        {{/each}}
+    </div>
+
+    <h2>Customer's orders</h2>
+
+    <!-- Grid-style cards for orders -->
+    <div class="orderGrid">
+        {{#each customersCakes}}
+        <div class="orderCard">
+            <div class="orderInfo">
+                <b>Name:</b> {{cuName}} <br />
+                <b>Email:</b> {{cuEmail}} <br />
+                <b>Order Date:</b> {{cuOrderDate}} <br />
+                <b>Cake Description:</b> {{cakeDescription}} <br />
+                <b>Cake Price:</b> {{cakePrice}}kr
+            </div>
+        </div>
+        {{/each}}
+    </div>
+
+    <!-- Pagination Links -->
+    <div class="pagination">
+        {{#if prevPage}}
+        <a href="/customers?page={{prevPage}}">Previous</a>
+        {{/if}}
+
+        {{#if nextPage}}
+        <a href="/customers?page={{nextPage}}">Next</a>
+        {{/if}}
+    </div>
+</div>

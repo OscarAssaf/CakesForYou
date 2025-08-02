@@ -1,0 +1,28 @@
+{
+  "name": "project-webdevfun",
+  "version": "1.0.0",
+  "description": "Project for WebDevFun",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "Node",
+    "Express",
+    "Handlebars",
+    "SQLite3"
+  ],
+  "author": "OA",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "connect-sqlite3": "^0.9.15",
+    "express": "^4.21.0",
+    "express-handlebars": "^8.0.1",
+    "express-session": "^1.18.0",
+    "handlebars": "^4.7.8",
+    "node.js": "^0.0.1-security",
+    "sqlite3": "^5.1.7"
+  }
+}

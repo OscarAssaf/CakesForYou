@@ -1,0 +1,37 @@
+<div id="principal">
+    {{#if cake.cid}} 
+        <h1>Modify Cake</h1> 
+    {{else}} 
+        <h1>New Cake</h1> 
+    {{/if}}
+
+    <div class="mytextcard">
+        {{#if cake.cid}}
+        <form action="/cake/modify/{{cake.cid}}" method="POST">
+        {{else}}
+        <form action="/cake/new" method="POST">
+        {{/if}}
+
+        <label for="cname">Name:</label>
+        <input type="text" id="cname" name="cname" required="required"
+            {{#if cake.cname}} value="{{cake.cname}}" {{/if}}> <br />
+
+        <label for="ctype">Type:</label>
+        <input type="text" id="ctype" name="ctype" required="required"
+            {{#if cake.ctype}} value="{{cake.ctype}}" {{/if}}> <br />
+
+        <label for="cdesc">Description:</label>
+        <textarea id="cdesc" name="cdesc" required="required">{{#if cake.cdesc}}{{cake.cdesc}}{{/if}}</textarea> <br />
+
+        <label for="cprice">Price:</label>
+        <input type="text" id="cprice" name="cprice" required="required"
+            {{#if cake.cprice}} value="{{cake.cprice}}" {{/if}}> <br />
+
+        <label for="curl">Image URL:</label>
+        <input type="text" id="curl" name="curl" placeholder="/img/something.png" required="required" 
+            {{#if cake.cimg}} value="{{cake.cimg}}" {{/if}}> <br />
+
+        <input type="submit" value="{{#if cake.cid}}Modify Cake{{else}}Create New Cake{{/if}}">
+        </form>
+    </div>
+</div>
